@@ -8,6 +8,7 @@ import Footer from './components/layout/Footer';
 import ScrollProgress from './components/layout/ScrollProgress';
 import CustomCursor from './components/ui/CustomCursor';
 import Loader from './components/layout/Loader';
+import SmoothScroll from './components/layout/SmoothScroll';
 
 const Home = lazy(() => import('./pages/Home'));
 const ProjectDetails = lazy(() => import('./pages/ProjectDetails'));
@@ -15,6 +16,12 @@ const Careers = lazy(() => import('./pages/Careers.jsx'));
 const Contact = lazy(() => import('./pages/Contact'));
 const AdminLogin = lazy(() => import('./pages/admin/AdminLogin'));
 const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
+const ProjectManager = lazy(() => import('./pages/admin/ProjectManager'));
+const FranchiseManager = lazy(() => import('./pages/admin/FranchiseManager'));
+const JobManager = lazy(() => import('./pages/admin/JobManager'));
+const MessageManager = lazy(() => import('./pages/admin/MessageManager'));
+const TestimonialManager = lazy(() => import('./pages/admin/TestimonialManager'));
+const ApplicationManager = lazy(() => import('./pages/admin/ApplicationManager'));
 
 const pageVariants = {
   initial: { opacity: 0, y: 20 },
@@ -45,9 +52,19 @@ const AnimatedRoutes = () => {
               <Route path="/portfolio/:id" element={<ProjectDetails />} />
               <Route path="/careers" element={<Careers />} />
               <Route path="/contact" element={<Contact />} />
+              
+              {/* Admin Routes */}
               <Route path="/admin" element={<Navigate to="/admin/login" replace />} />
               <Route path="/admin/login" element={<AdminLogin />} />
+              
+              {/* Protected Management Routes */}
               <Route path="/admin/dashboard" element={<AdminDashboard />} />
+              <Route path="/admin/projects" element={<ProjectManager />} />
+              <Route path="/admin/franchises" element={<FranchiseManager />} />
+              <Route path="/admin/jobs" element={<JobManager />} />
+              <Route path="/admin/messages" element={<MessageManager />} />
+              <Route path="/admin/testimonials" element={<TestimonialManager />} />
+              <Route path="/admin/applications" element={<ApplicationManager />} />
             </Routes>
           </Suspense>
         </motion.main>
@@ -69,17 +86,19 @@ const App = () => {
     <AuthProvider>
       <BrowserRouter>
         <div className="app" role="application" aria-label="Sandhya SoftTech Website">
-          <ScrollProgress />
-          <CustomCursor />
-          <AnimatePresence mode="wait">
-            {loading ? (
-              <Loader key="loader" />
-            ) : (
-              <motion.div key="app" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }}>
-                <AnimatedRoutes />
-              </motion.div>
-            )}
-          </AnimatePresence>
+          <SmoothScroll>
+            <ScrollProgress />
+            <CustomCursor />
+            <AnimatePresence mode="wait">
+              {loading ? (
+                <Loader key="loader" />
+              ) : (
+                <motion.div key="app" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }}>
+                  <AnimatedRoutes />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </SmoothScroll>
         </div>
       </BrowserRouter>
     </AuthProvider>

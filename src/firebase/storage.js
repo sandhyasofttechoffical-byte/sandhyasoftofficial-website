@@ -41,3 +41,18 @@ export const uploadProjectImage = async (file, projectId, type = 'logo') => {
         throw error;
     }
 };
+export const uploadAdminFile = async (file, folder, itemName, type = 'asset') => {
+    try {
+        const timestamp = Date.now();
+        const sanitizedItemName = itemName.replace(/\s+/g, '_');
+        const fileRef = ref(storage, `${folder}/${sanitizedItemName}/${type}_${timestamp}_${file.name}`);
+        
+        const snapshot = await uploadBytes(fileRef, file);
+        const downloadURL = await getDownloadURL(snapshot.ref);
+        
+        return { downloadURL, path: snapshot.ref.fullPath };
+    } catch (error) {
+        console.error(`Upload error in ${folder}:`, error);
+        throw error;
+    }
+};
